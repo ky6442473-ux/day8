@@ -1,0 +1,171 @@
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --accent: #5b7cff;
+  --muted: #7d8898;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(32,41,61,0.08);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #eef3ff 0%, var(--bg) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+}
+
+.title {
+  text-align: center;
+  color: var(--accent);
+  margin-bottom: 15px;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.group {
+  border: none;
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #253042;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+input[type="number"],
+select {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid #e1e6ef;
+  background: #fbfdff;
+  flex: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+.controls {
+  justify-content: flex-end;
+}
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* Result image styling */
+.result-img {
+  max-height:auto;       /* ensures image fits nicely */
+  width: 150px;
+  display: block;          /* important to show image */
+  margin: 15px auto;
+}
+
+/* Suggestion text below image */
+.suggestion-text {
+  font-size: 1rem;
+  text-align: center;
+  color: #333;
+  margin-top: 12px;
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  width: 42px;
+  height: 22px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #e6ecff;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 2px;
+  left: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.switch input:checked + .slider {
+  background: var(--accent);
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.switch-label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Optional: add a subtle card hover effect */
+.card:hover {
+  box-shadow: 0 8px 20px rgba(32, 41, 61, 0.12);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Responsive */
+@media screen and (max-width: 500px) {
+  .row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

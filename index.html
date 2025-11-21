@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Cartoon Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1 class="title">BMI Calculator</h1>
+
+    <form id="bmiForm" class="card" novalidate>
+      <!-- Weight -->
+      <fieldset class="group">
+        <legend>Weight</legend>
+        <div class="row">
+          <input type="number" id="weight" min="1" step="any" placeholder="Enter weight" required>
+          <select id="weightUnit">
+            <option value="kg">kg</option>
+            <option value="lb">lb</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <!-- Height -->
+      <fieldset class="group">
+        <legend>Height</legend>
+        <div id="heightMetersRow" class="row">
+          <input type="number" id="heightMeters" min="0.5" step="any" placeholder="Meters (e.g. 1.75)">
+        </div>
+        <div id="heightFeetRow" class="row hidden">
+          <input type="number" id="heightFeet" min="0" step="1" placeholder="Feet">
+          <input type="number" id="heightInches" min="0" step="any" placeholder="Inches">
+        </div>
+        <div class="row">
+          <label class="switch">
+            <input type="checkbox" id="useFeet">
+            <span class="slider"></span>
+          </label>
+          <span class="switch-label">Use feet/inches</span>
+        </div>
+      </fieldset>
+
+      <div class="controls row">
+        <button type="submit" class="btn">Show Result</button>
+        <button type="button" id="resetBtn" class="btn ghost">Reset</button>
+      </div>
+    </form>
+
+    <!-- Result -->
+    <section class="result card">
+      <img id="resultImage" class="result-img" src="" alt="">
+      <p id="suggestion" class="suggestion-text"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
